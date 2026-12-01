@@ -87,7 +87,7 @@ Each step is a separate, fixed task and only starts after the previous one is ac
 ## About me
 Rene Horvath — Founder of MultiBase IQ and Fractional CFO, based in Vienna. I build at the intersection of finance and AI, with one rule: every figure must come from a source document or be computed by code; AI explains, it never invents numbers. Local Close brings that rule to local AI and to stablecoin payments, so finance data never has to leave the device.
 
-- Prior work: **Finance OS**, a local-first desktop finance suite (Rust/Tauri) for cash forecasting, SaaS metrics and board reporting, built on the same rules: every figure is computed by code, unclear imports are flagged `needs_review`, and re-imports replace instead of stacking. Public web demo with a fictional SaaS company (EN switch in the header): https://personal-brand-delta-two.vercel.app/finance-os/demo/metrics/
+- Prior work: **Finance OS**, a local-first desktop finance suite (Rust/Tauri) for cash forecasting, SaaS metrics and board reporting, built on the same rules: every figure is computed by code, unclear imports are flagged `needs_review`, and re-imports replace instead of stacking. Public web demo with a fictional SaaS company (EN switch in the header): https://finance-os-pro-demo.vercel.app/finance-os/demo/metrics/
 - LinkedIn: https://www.linkedin.com/in/renehorvath/
 - X (building in public): [@rjhorvath](https://x.com/rjhorvath)
 - GitHub: [digiproducts](https://github.com/digiproducts)
