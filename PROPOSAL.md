@@ -1,61 +1,78 @@
-# Grant Proposal: Offline Books — a private, local-first AI bookkeeping assistant on QVAC
+# Grant Proposal: Local Close — private, local-first month-end reconciliation on QVAC + WDK
 
-> Category: Applications built on Tether's open stack + Documentation / onboarding
+> Category: Applications built on Tether's open stack (QVAC + WDK) + Documentation / onboarding
 > Requested amount: **4,000 USD₮**, paid per milestone (1,500 / 1,500 / 1,000)
-> Duration: ~4 weeks after contract
+> Duration: ~5 weeks after contract
 > License: Apache-2.0 (same as `@qvac/sdk`)
-> Target SDK: `@qvac/sdk` 0.25.x (pinned; upgrades documented)
+> Target SDKs: `@qvac/sdk` 0.25.x, `@tetherto/wdk-indexer-http` (both pinned; upgrades documented)
 
 ## One-line summary
-An open-source CLI that reads receipts and invoices **fully offline** with QVAC OCR, turns them into structured ledger rows with a local LLM (JSON-schema constrained), checks every number with deterministic code, and answers questions about your spending with local embeddings — **no cloud, no API keys, no data leaving the device**.
+An open-source CLI that closes the month for a small company **without the cloud**: it reads receipts and invoices with QVAC OCR and a local LLM, imports bank statements and **USD₮ wallet transfers (WDK)**, and **reconciles documents against payments**: deterministic matching first, local embeddings only to *propose* candidates, a human confirms. Every number is either read from a source and verified, or computed by code.
 
 ## Problem
-Small businesses, freelancers and finance teams still type receipts into spreadsheets or upload them to cloud OCR / AI services. Financial documents are among the most sensitive data a person owns: names, addresses, IBANs, spending patterns. Today, "AI for bookkeeping" almost always means sending that data to a third-party server.
+In small companies and for interim / fractional CFOs, the expensive part of month-end close is not typing receipts. It is **reconciliation**: which payment belongs to which invoice, what is still open, which payment has no document. Today this is done in spreadsheets, or by uploading bank statements, invoices and wallet histories to cloud AI tools — the most sensitive data a company owns.
 
-There is also no end-to-end reference showing developers how to combine several QVAC capabilities (OCR + LLM + embeddings) into one practical, reliable pipeline — most examples demonstrate a single capability in isolation.
+Companies that pay or get paid in USD₮ have an extra blind spot: wallet transfers live outside the bank account, so they are reconciled by hand or not at all. There is no open tool that matches on-chain stablecoin payments to invoices locally.
+
+For developers there is no end-to-end reference that combines QVAC (OCR, structured output, embeddings) and WDK in one practical workflow.
 
 ## Solution
-**Offline Books** is a Node.js CLI plus an optional read-only localhost UI:
+**Local Close** is a Node.js CLI (`local-close`) working on one local SQLite file per company:
 
-1. **Read** — `ocr()` with `OCR_LATIN` extracts text blocks (with confidence) from receipt images (JPG/PNG).
-2. **Extract** — `completion()` with `responseFormat: { type: 'json_schema' }` turns OCR text into a fixed schema: `date, vendor, net, vat_rate, vat, gross, currency, category, confidence`.
-3. **Validate (no AI)** — deterministic checks: `net + vat = gross` (±0.01), VAT rate within a configured set, parseable date, ISO-4217 currency. Anything that fails is flagged `needs_review` — the tool never guesses a value.
-4. **Ask** — `embed()` indexes every receipt locally; questions like *"What did I spend on software in Q3?"* retrieve the matching receipts and the **sum is computed by code from the validated table**, with each answer citing its source files. The LLM only phrases the answer; it never does arithmetic.
-5. **Export** — `ledger.csv` (one row per receipt) + `review.md` listing everything that needs a human look.
+1. **Ingest documents** — `ocr()` with `OCR_LATIN` reads receipts and invoices (JPG/PNG). `completion()` with `responseFormat: { type: 'json_schema' }` extracts `date, vendor, invoice_no, net, vat_rate, vat, gross, currency, due_date, iban_or_address, category, confidence`. A deterministic validator checks `net + vat = gross` (±0.01), VAT rate within a configured set, ISO date and ISO-4217 currency. Anything that fails is flagged `needs_review` with a reason — the tool never guesses a value.
+2. **Ingest payments** — bank statements as CSV (column mapping file) and **USD₮ transfers via the WDK Indexer** (read-only, public on-chain data for addresses the user supplies), or a wallet CSV export for fully offline use. All payments are normalised into one table with fingerprints; re-importing a source **replaces** it instead of stacking amounts.
+3. **Reconcile** — three tiers, every match with an audit trail:
+   - **exact** (code only): same amount to the cent, same currency, date window, and invoice number / reference / IBAN / wallet address match → matched automatically. Also 1:n (one payment settles up to 5 invoices whose sum is exactly the payment).
+   - **suggested** (AI proposes, human decides): for what is left, `embed()` ranks candidate documents by vendor, description and reference; amount and date checks are still done in code. The user confirms or rejects in `local-close review`. A suggestion never becomes a match on its own.
+   - **unmatched**: listed as open items (open payables, open receivables, payments without document).
+4. **Close report** — `close.md` + `close.json` for a period: matched, open items, `needs_review` documents and totals by category, all **computed by code**. `local-close ask "<question>"` answers questions with cited source files; the LLM phrases the answer, it never does arithmetic.
 
-Design principle: **numbers are deterministic, words are AI.** This makes a small on-device model good enough for finance work, because every figure is either read from the document and verified, or computed by code.
+Design principle: **numbers are deterministic, words are AI.** This is what makes a small on-device model good enough for finance work.
 
-## Why this matters for the QVAC ecosystem
-- **Multi-capability reference app:** OCR, structured-output LLM and embeddings in one real workflow, with a thin adapter layer that other developers can copy.
-- **Honest benchmark:** a public eval set of 40 synthetic receipts with ground truth; field-level accuracy, `needs_review` rate and seconds per receipt on a laptop CPU, plus a comparison against a single multimodal model (`SMOLVLM2_500M_MULTIMODAL_Q8_0`) reading the image directly. Useful data for anyone choosing a QVAC pipeline.
-- **Onboarding content:** a step-by-step tutorial "Build a private AI finance tool with QVAC" that takes a developer from `npm install @qvac/sdk` to a working pipeline.
-- **Clear story for users:** privacy is the strongest argument for local AI, and finance is where people feel it most. The build is documented publicly (X threads per milestone), tagging QVAC.
+### What touches the network
+- Model download, once, via the QVAC registry.
+- Optional `local-close ingest wallet --address …`: sends only the wallet addresses to the WDK Indexer and receives public on-chain transfers. **No document, amount or ledger data leaves the device.** Using a wallet CSV instead keeps the whole pipeline offline.
+
+## Why this matters for the Tether ecosystem
+- **QVAC + WDK in one real workflow:** OCR, structured-output LLM, embeddings and stablecoin payment data, each behind a thin adapter other developers can copy.
+- **Stablecoins in the books:** businesses that use USD₮ need it reconciled like any bank account. Local Close removes that blocker without giving up privacy.
+- **Honest benchmark:** a public, fully synthetic eval set (60 documents, 80 bank transactions, 30 USD₮ transfers, ground-truth matches). Published metrics: field-level extraction accuracy, `needs_review` rate, false-accept rate, **auto-match precision** (target: no false matches), auto-match coverage, suggestion hit rate in the top 3, seconds per document on a laptop CPU — plus a comparison against a single multimodal model (`SMOLVLM2_500M_MULTIMODAL_Q8_0`) for extraction.
+- **Onboarding content:** tutorial "Build a private AI month-end close with QVAC and WDK", from `npm install` to a reconciled period.
+- **Building in public:** X threads per milestone, tagging QVAC.
 
 ## Deliverables & milestones
 | # | Deliverable | Acceptance criteria | Amount |
 |---|---|---|---|
-| M1 | CLI: OCR → JSON-schema extraction → deterministic validator → `ledger.csv` + `review.md` | `offline-books ingest ./samples` produces a valid CSV on the sample set; unit tests for the validator pass in CI; runs with no network after first model download | 1,500 USD₮ |
-| M2 | `offline-books ask "<question>"` with local embeddings and cited answers; eval set (40 synthetic receipts + ground truth); benchmark script and results table in README, incl. VLM comparison | `npm run eval` reproduces the published numbers; every answer lists the source files; totals match a code-computed check | 1,500 USD₮ |
-| M3 | Tutorial, 5-minute quickstart, demo video, v1.0.0 release | A person unfamiliar with the project completes the quickstart on a fresh machine following the README only | 1,000 USD₮ |
+| M1 | Ingest: documents (OCR → JSON schema → validator), bank CSV, USD₮ transfers via WDK Indexer or CSV, one normalised SQLite store with replace/append | Sample set ingests with exit 0; every row valid or `needs_review` with reason; re-import does not double amounts; validator tests pass in CI; runs offline after model download (wallet via CSV) | 1,500 USD₮ |
+| M2 | Reconciliation (exact / suggested / unmatched, 1:1 and 1:n), interactive review, audit trail; eval set + benchmark incl. VLM comparison | Zero false auto-matches on the eval set; `npm run eval` reproduces the published numbers; no suggestion becomes a match without confirmation | 1,500 USD₮ |
+| M3 | Close report, `ask` with cited answers, tutorial, 5-minute quickstart, demo video, v1.0.0 | Report totals equal totals computed from ground truth; a person new to the project completes the quickstart on a fresh machine using the README only | 1,000 USD₮ |
 
 Full acceptance tests: see `MILESTONES.md`.
 
-## Out of scope (deliberately)
-Tax logic or advice, country-specific accounting export formats, bank connections, mobile app, PDF rasterisation (documented as a pre-step with an external tool). These are listed in the README as possible follow-up tasks.
+## Out of scope for this grant (deliberately)
+Moving funds or signing transactions (wallet access is read-only), tax logic or advice, country-specific accounting export formats, bank API connections, PDF rasterisation (documented as a pre-step with an external tool), mobile app, and the P2P features below.
+
+## Roadmap: follow-up grants
+Each step is a separate, fixed task and only starts after the previous one is accepted.
+
+- **Grant 2 — Cash outlook & CFO memo:** a 13-week cash forecast from confirmed, reconciled data; a CFO memo phrased by the local LLM from figures computed by code, with citations.
+- **Grant 3 — Shared mandates & group chat over P2P:** a company file (mandate) is shared by a **whole team** — e.g. CFO, CEO, accountant / fiduciary, auditor, board members — over the Holepunch stack (Hyperswarm, multi-writer Autobase), end-to-end encrypted, with **no server in between**. Group threads attach to the numbers they are about (an open item, a forecast week, a memo line). Invite-only membership with roles (owner, editor, commenter, read-only); removing a member rotates keys for all future content. Thread summaries are generated on-device by QVAC. Limits are documented openly: peer-discovery and relay nodes see IP addresses (not content), messages only sync while at least one member's device is online (a team can run its own always-on peer), removed members keep what they already received, and no technology stops a participant from copying content.
+- **Grant 4 — Delegated inference:** members on weaker laptops delegate inference to a machine of their own team via QVAC's peer-to-peer provider, so data still never reaches a third party.
 
 ## Technical notes
 - Runtime: Node.js with `@qvac/sdk` (the SDK starts its own Bare worker). Models are fetched once via the QVAC registry, then everything runs offline.
 - Models (defaults, configurable): `OCR_LATIN`, a small instruct LLM (e.g. `QWEN3_600M_INST_Q4` or `LLAMA_3_2_1B_INST_Q4_0`, final choice from the eval), `GTE_LARGE_FP16` embeddings.
-- Vector store: in-process, no server (QVAC turbovec or SQLite-vector, as in the SDK's RAG examples).
-- All QVAC calls sit behind one adapter module, so SDK upgrades touch one file.
-- Eval data is synthetic (generated receipts), so the repository contains no real personal or financial data.
+- Storage: one SQLite file per company; amounts stored as integer minor units (cents) to avoid floating-point errors. Vector index in-process, no server.
+- Adapters: only `src/qvac.js` imports `@qvac/sdk`, only `src/wdk.js` talks to the WDK Indexer. SDK upgrades touch one file each. No API key is stored in the repository; CI uses recorded fixtures.
+- All data in the repository is synthetic (generated documents, transactions and wallet transfers).
 
 ## About me
-Rene Horvath — Founder of MultiBase IQ and Fractional CFO, based in Vienna. I build at the intersection of finance and AI, with one rule: every figure must come from a source document or be computed by code; AI explains, it never invents numbers. Offline Books brings that rule to local AI, so finance data never has to leave the device.
+Rene Horvath — Founder of MultiBase IQ and Fractional CFO, based in Vienna. I build at the intersection of finance and AI, with one rule: every figure must come from a source document or be computed by code; AI explains, it never invents numbers. Local Close brings that rule to local AI and to stablecoin payments, so finance data never has to leave the device.
 
+- Prior work: **Finance OS**, a local-first desktop finance suite (Rust/Tauri) for cash forecasting, SaaS metrics and board reporting, built on the same rules: every figure is computed by code, unclear imports are flagged `needs_review`, and re-imports replace instead of stacking.
 - LinkedIn: https://www.linkedin.com/in/renehorvath/
 - X (building in public): [@rjhorvath](https://x.com/rjhorvath)
 - GitHub: [digiproducts](https://github.com/digiproducts)
 
 ## Disclaimer
-The tool extracts and organises information. It is not tax, legal or accounting advice.
+The tool extracts, matches and organises information. It is not tax, legal or accounting advice.
