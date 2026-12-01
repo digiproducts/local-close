@@ -4,7 +4,7 @@ Rules: English. Real numbers from the eval only. Information, not tax or investm
 
 ## On grant acceptance — nothing is posted before
 - **Announcement:** "Tether is funding my open-source month-end close that never touches the cloud. Receipts, bank statements and USD₮ wallet transfers in — reconciled books out, all on my laptop. Built on @qvac and WDK. Building in public from today." + architecture image + repo link. Tag @qvac, @paoloardoino.
-- **Background post:** "WDK isn't new to me: USD₮ payments already run live in MultiBase IQ, and Finance OS is my local-first finance suite. Local Close brings both together."
+- **Background post:** "WDK isn't new to me: MultiBase IQ already lets customers create a self-custodial wallet in the browser and unlock their package with USD₮ — no custody, no license server. Finance OS is my local-first finance suite. Local Close brings both together."
 - **Opinion post:** "Your bank statements and invoices show every customer, supplier and salary you have. Why are we uploading them to AI servers?"
 - **Problem post:** "Companies that get paid in USD₮ have a blind spot: wallet transfers never reach the books. Here's how I'm fixing that — locally."
 
