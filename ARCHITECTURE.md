@@ -1,6 +1,6 @@
 # Architecture
 
-## Grant 1 — Offline Books
+## Grant 1 — Local Close
 
 ```
 receipts / invoices        bank statement CSV        USD₮ wallet
@@ -36,7 +36,7 @@ receipts / invoices        bank statement CSV        USD₮ wallet
  │ 4. unmatched → open items                                        │
  └──────┬───────────────────────────────────────────────────────────┘
         ▼
- offline-books review  (human confirms / rejects, audit trail)
+ local-close review  (human confirms / rejects, audit trail)
         ▼
  report.js: close.md + close.json — all totals computed in code
         ▼
@@ -57,7 +57,7 @@ receipts / invoices        bank statement CSV        USD₮ wallet
 
 ## Layout
 ```
-bin/offline-books.js       CLI entry (ingest | match | review | report | ask | eval)
+bin/local-close.js       CLI entry (ingest | match | review | report | ask | eval)
 src/qvac.js              loadModel / ocr / completion / embed / unloadModel
 src/wdk.js               token transfers via WDK Indexer, wallet CSV import
 src/extract.js           prompt + JSON schema

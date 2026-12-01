@@ -19,7 +19,7 @@ Rules: English. Real numbers from the eval only. Information, not tax or investm
 - **Benchmark thread:** extraction accuracy per field, false-accept rate, auto-match precision and coverage, suggestion hit rate, seconds per document on a laptop CPU. OCR+LLM pipeline vs one small vision model. Honest about failures.
 
 ## End of week 2 — M3 / release
-- **Demo:** `offline-books report --period …` → close report with open items, then `ask` with cited sources.
+- **Demo:** `local-close report --period …` → close report with open items, then `ask` with cited sources.
 - **Release thread:** repo link, tutorial link, benchmark table, 2-min video. Tag @qvac, @paoloardoino.
 - **"How to start" post:** 5 lines to run it yourself.
 

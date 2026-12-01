@@ -1,4 +1,4 @@
-# Offline Books
+# Local Close
 
 Private, local-first month-end close on [QVAC](https://docs.qvac.tether.io/) and WDK.
 Documents, bank statements and USD₮ wallet transfers in — reconciled ledger and close report out. OCR, extraction, matching and search run entirely on your device.

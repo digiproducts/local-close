@@ -5,9 +5,9 @@ Total: 4,000 USD₮. Each milestone is paid on acceptance. Target SDKs: `@qvac/s
 ## M1 — Ingest (1,500 USD₮, week 1)
 
 **Deliverables**
-- `offline-books ingest docs <folder>`: reads JPG/PNG receipts and invoices, runs `ocr()` (`OCR_LATIN`) and `completion()` with a JSON schema, then the validator.
-- `offline-books ingest bank <file.csv> --mapping <bank.map.json>`: bank statement CSV with a column mapping (date, amount or debit/credit, currency, reference, counterparty, IBAN).
-- `offline-books ingest wallet --chain <chain> --address <address>`: USD₮ token transfers via the WDK Indexer (read-only). `--csv <file>` imports a wallet export instead, fully offline.
+- `local-close ingest docs <folder>`: reads JPG/PNG receipts and invoices, runs `ocr()` (`OCR_LATIN`) and `completion()` with a JSON schema, then the validator.
+- `local-close ingest bank <file.csv> --mapping <bank.map.json>`: bank statement CSV with a column mapping (date, amount or debit/credit, currency, reference, counterparty, IBAN).
+- `local-close ingest wallet --chain <chain> --address <address>`: USD₮ token transfers via the WDK Indexer (read-only). `--csv <file>` imports a wallet export instead, fully offline.
 - Import modes: `--replace` (default: the previous rows of the same source are replaced) and `--append` (new rows only, deduplicated by fingerprint).
 - `close.sqlite`: tables `documents`, `payments`, `issues`, `sources`; amounts as integer minor units.
 - `receipts.jsonl`: raw OCR text + extracted fields per document, for transparency.
@@ -15,7 +15,7 @@ Total: 4,000 USD₮. Each milestone is paid on acceptance. Target SDKs: `@qvac/s
 - Synthetic samples: 10 documents, 1 bank CSV, 1 wallet CSV in `samples/`.
 
 **Acceptance tests**
-1. `npm ci && npx offline-books ingest docs ./samples/docs` exits 0 and stores one row per image.
+1. `npm ci && npx local-close ingest docs ./samples/docs` exits 0 and stores one row per image.
 2. Every document row has either all required fields valid, or `status=needs_review` with a reason (`sum_mismatch`, `unknown_vat_rate`, `bad_date`, `bad_currency`, `missing_amount`, `low_ocr_confidence`). No row contains an invented value.
 3. Importing the same bank file twice in default mode leaves row count and totals unchanged; `--append` with an overlapping file adds only new rows.
 4. `npm test` passes ≥ 20 unit tests for validator and normaliser, incl. rounding edge cases and debit/credit sign handling.
@@ -25,12 +25,12 @@ Total: 4,000 USD₮. Each milestone is paid on acceptance. Target SDKs: `@qvac/s
 ## M2 — Reconciliation + eval (1,500 USD₮, early week 2)
 
 **Deliverables**
-- `offline-books match`: 
+- `local-close match`: 
   - **exact** (code only): equal amount to the cent, equal currency, configurable date window (default ±10 days), plus invoice number / reference / IBAN / wallet address match.
   - **1:n**: one payment settles up to 5 open documents of the same counterparty whose sum equals the payment exactly (bounded search).
   - **suggested**: for unmatched payments, `embed()` (`GTE_LARGE_FP16`) ranks candidate documents; candidates that fail the amount or currency check in code are dropped; top 3 are stored as suggestions.
   - **unmatched**: everything else becomes an open item.
-- `offline-books review`: interactive confirm / reject of suggestions and `needs_review` documents.
+- `local-close review`: interactive confirm / reject of suggestions and `needs_review` documents.
 - Audit trail per match: tier, rule or confirming user, timestamp.
 - `eval/`: 60 synthetic documents (varied layouts, currencies, VAT rates, 5 deliberately bad photos), 80 bank transactions, 30 USD₮ transfers, `ground_truth.json` with fields and matches.
 - `npm run eval`: extraction accuracy per field, `needs_review` rate, false-accept rate, auto-match precision and coverage, suggestion hit rate in the top 3, seconds per document.
@@ -46,8 +46,8 @@ Total: 4,000 USD₮. Each milestone is paid on acceptance. Target SDKs: `@qvac/s
 ## M3 — Close report, docs & release (1,000 USD₮, end of week 2)
 
 **Deliverables**
-- `offline-books report --period YYYY-MM`: `close.md` + `close.json` with matched items, open payables, open receivables, payments without document, `needs_review` list and totals by category — all computed by code.
-- `offline-books ask "<question>"`: retrieves matching records, filters and sums in code, the LLM phrases the answer and lists its sources.
+- `local-close report --period YYYY-MM`: `close.md` + `close.json` with matched items, open payables, open receivables, payments without document, `needs_review` list and totals by category — all computed by code.
+- `local-close ask "<question>"`: retrieves matching records, filters and sums in code, the LLM phrases the answer and lists its sources.
 - `README.md` with a 5-minute quickstart.
 - `docs/TUTORIAL.md`: "Build a private AI month-end close with QVAC and WDK" — OCR, structured output, deterministic validation, wallet import, reconciliation, in five steps with code.
 - 2–3 minute demo video (screen recording).
