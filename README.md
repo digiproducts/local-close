@@ -16,10 +16,9 @@ Documents, bank statements and USD₮ wallet transfers in — reconciled ledger 
 Numbers are deterministic, words are AI.
 
 ## Roadmap
-- Grant 2: cash-basis income & expense statement for the fiscal year, monthly close with period lock, monthly reporting with variance commentary.
+- Grant 2: cash-basis income & expense statement for the fiscal year, deterministic booking rules, monthly close with period lock, month-to-date and YTD reporting.
 - Grant 3: annual budget, budget vs. actual, FY forecast (actuals + forecast) and monthly liquidity view.
 - Grant 4: share a mandate with a whole team (CFO, CEO, accountant, auditor, board) over P2P, end-to-end encrypted, with group threads attached to the numbers — no server.
-- Grant 5: delegated inference to a machine of your own team.
 
 ## License
 Apache-2.0
