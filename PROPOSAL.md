@@ -2,7 +2,7 @@
 
 > Category: Applications built on Tether's open stack (QVAC + WDK) + Documentation / onboarding
 > Requested amount: **4,000 USD₮**, paid per milestone (1,500 / 1,500 / 1,000)
-> Duration: ~5 weeks after contract
+> Duration: ~2 weeks after contract
 > License: Apache-2.0 (same as `@qvac/sdk`)
 > Target SDKs: `@qvac/sdk` 0.25.x, `@tetherto/wdk-indexer-http` (both pinned; upgrades documented)
 

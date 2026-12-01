@@ -2,7 +2,7 @@
 
 Total: 4,000 USD₮. Each milestone is paid on acceptance. Target SDKs: `@qvac/sdk` 0.25.x, `@tetherto/wdk-indexer-http` (pinned).
 
-## M1 — Ingest (1,500 USD₮, week 1–2)
+## M1 — Ingest (1,500 USD₮, week 1)
 
 **Deliverables**
 - `local-close ingest docs <folder>`: reads JPG/PNG receipts and invoices, runs `ocr()` (`OCR_LATIN`) and `completion()` with a JSON schema, then the validator.
@@ -22,7 +22,7 @@ Total: 4,000 USD₮. Each milestone is paid on acceptance. Target SDKs: `@qvac/s
 5. With the network disabled after the first model download, document, bank and wallet-CSV ingest still succeed.
 6. The WDK Indexer path is covered by tests against recorded responses; no API key is committed.
 
-## M2 — Reconciliation + eval (1,500 USD₮, week 3–4)
+## M2 — Reconciliation + eval (1,500 USD₮, early week 2)
 
 **Deliverables**
 - `local-close match`: 
@@ -43,7 +43,7 @@ Total: 4,000 USD₮. Each milestone is paid on acceptance. Target SDKs: `@qvac/s
 3. A test proves that no suggestion becomes a match without an explicit confirmation.
 4. Every stored match has a complete audit-trail entry.
 
-## M3 — Close report, docs & release (1,000 USD₮, week 5)
+## M3 — Close report, docs & release (1,000 USD₮, end of week 2)
 
 **Deliverables**
 - `local-close report --period YYYY-MM`: `close.md` + `close.json` with matched items, open payables, open receivables, payments without document, `needs_review` list and totals by category — all computed by code.

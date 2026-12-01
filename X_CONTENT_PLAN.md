@@ -7,18 +7,18 @@ Rules: English. Real numbers from the eval only. Information, not tax or investm
 - **Opinion post:** "Your bank statements and invoices show every customer, supplier and salary you have. Why are we uploading them to AI servers?"
 - **Problem post:** "Companies that get paid in USD₮ have a blind spot: wallet transfers never reach the books. Here's how I want to fix that — locally."
 
-## Week 1–2 — M1 (ingest)
+## Week 1 — M1 (ingest)
 - **Thread:** "Why I never let the LLM do the math" — LLM reads, code checks. Show one invoice where the model misread a number and the validator caught it.
 - **Short demo GIF:** folder of receipts + bank CSV + wallet transfers → one normalised store in the terminal.
 - **Learning post:** JSON-schema output on a small on-device model — what worked, what didn't.
 - **Lesson post:** "Re-import must replace, not add" — the bug every finance tool has once, and how fingerprints prevent it.
 
-## Week 3–4 — M2 (reconciliation + benchmark)
+## Week 2 — M2 (reconciliation + benchmark)
 - **Thread:** "AI proposes, code checks, a human decides" — the three matching tiers (exact, suggested, unmatched) with one example each.
 - **Demo:** a USD₮ payment matched to its invoice, with the audit trail showing why.
 - **Benchmark thread:** extraction accuracy per field, false-accept rate, auto-match precision and coverage, suggestion hit rate, seconds per document on a laptop CPU. OCR+LLM pipeline vs one small vision model. Honest about failures.
 
-## Week 5 — M3 / release
+## End of week 2 — M3 / release
 - **Demo:** `local-close report --period …` → close report with open items, then `ask` with cited sources.
 - **Release thread:** repo link, tutorial link, benchmark table, 2-min video. Tag @qvac, @paoloardoino.
 - **"How to start" post:** 5 lines to run it yourself.
