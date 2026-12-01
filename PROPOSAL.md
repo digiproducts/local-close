@@ -51,7 +51,7 @@ Tax logic or advice, country-specific accounting export formats, bank connection
 - Eval data is synthetic (generated receipts), so the repository contains no real personal or financial data.
 
 ## About me
-Rene Horvath — Founder MultibaseIQ & Fractional CFO, based in Vienna. Finance x AI. Offline Books brings that rule to local AI, so finance data never has to leave the device.
+Rene Horvath — Founder of MultiBase IQ and Fractional CFO, based in Vienna. I build at the intersection of finance and AI, with one rule: every figure must come from a source document or be computed by code; AI explains, it never invents numbers. Offline Books brings that rule to local AI, so finance data never has to leave the device.
 
 - LinkedIn: https://www.linkedin.com/in/renehorvath/
 - X (building in public): [@rjhorvath](https://x.com/rjhorvath)
