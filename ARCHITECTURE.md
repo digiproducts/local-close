@@ -71,7 +71,7 @@ eval/                    synthetic documents, transactions, transfers, ground_tr
 docs/TUTORIAL.md
 ```
 
-## Outlook — Grant 3: shared mandates & group chat (not part of this grant)
+## Outlook — Grant 4: shared mandates & group chat (not part of this grant)
 
 Sketch only; the design is validated in a spike at the start of that grant.
 
@@ -82,7 +82,7 @@ Sketch only; the design is validated in a spike at the start of that grant.
                               │
               multi-writer Autobase per mandate
               ├─ mandate data (reconciled ledger, open items, report)
-              ├─ threads attached to items (open item, forecast week, memo line)
+              ├─ threads attached to items (open item, budget line, forecast month, closed period)
               └─ membership log: invites, roles, removals
 ```
 
