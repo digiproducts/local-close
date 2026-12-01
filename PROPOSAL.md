@@ -6,8 +6,6 @@
 > License: Apache-2.0 (same as `@qvac/sdk`)
 > Target SDK: `@qvac/sdk` 0.25.x (pinned; upgrades documented)
 
-<!-- Fill before sending: [YOUR NAME], [GITHUB HANDLE], [X HANDLE], [CONTACT]. Do not add any reference to other products you own. -->
-
 ## One-line summary
 An open-source CLI that reads receipts and invoices **fully offline** with QVAC OCR, turns them into structured ledger rows with a local LLM (JSON-schema constrained), checks every number with deterministic code, and answers questions about your spending with local embeddings — **no cloud, no API keys, no data leaving the device**.
 
@@ -53,7 +51,11 @@ Tax logic or advice, country-specific accounting export formats, bank connection
 - Eval data is synthetic (generated receipts), so the repository contains no real personal or financial data.
 
 ## About me
-[YOUR NAME] — [one or two sentences: finance / controlling background, why you build local-first AI for finance]. Building in public as [X HANDLE]. GitHub: [GITHUB HANDLE].
+René Horvath — Fractional CFO and Managing Director, based in Vienna and Zurich. I work where finance meets decisions: cross-border structures, controlling and reporting for founders and companies. That work taught me one rule I also apply to AI: every figure must come from a source document or be computed by code; AI explains, it never invents numbers. Offline Books brings that rule to local AI, so finance data never has to leave the device.
+
+- LinkedIn: https://www.linkedin.com/in/renehorvath/
+- X (building in public): [@rjhorvath](https://x.com/rjhorvath)
+- GitHub: [digiproducts](https://github.com/digiproducts)
 
 ## Disclaimer
 The tool extracts and organises information. It is not tax, legal or accounting advice.
