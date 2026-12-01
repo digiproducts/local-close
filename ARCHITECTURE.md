@@ -1,6 +1,6 @@
 # Architecture
 
-## Grant 1 — Local Close
+## Module A — month-end reconciliation (M1)
 
 ```
 receipts / invoices        bank statement CSV        USD₮ wallet
@@ -38,10 +38,36 @@ receipts / invoices        bank statement CSV        USD₮ wallet
         ▼
  local-close review  (human confirms / rejects, audit trail)
         ▼
- report.js: close.md + close.json — all totals computed in code
+ report.js: period report — all totals computed in code
         ▼
  ask: retrieve → filter + SUM in code → QVAC completion() phrases
       the answer and cites sources (no arithmetic)
+```
+
+## Modules B and C — annual accounts, monthly close, budget, forecast (M2, M3)
+
+```
+ reconciled payments + confirmed documents
+        │
+        ▼
+ route.js   (NO AI decides)
+ 1. business-case type from structure: document type, own accounts / wallets,
+    known counterparties → income | expense | asset | transfer | owner | financing | tax
+ 2. category by rule order: manual → IBAN / wallet address → reference → document
+    (LLM may suggest; a human confirms; confirmed choice becomes a rule)
+ 3. plausibility checks, splits, FX / USD₮ at payment-date rate, depreciation
+        │
+        ▼
+ close.js   checklist → closing identity per account → period lock
+        │                (corrections = adjustments in the next open month)
+        ▼
+ statement.js   cash-basis income & expense statement · MTD / month / YTD
+        │
+        ▼
+ budget.js + forecast.js
+   budget versions · budget vs. actual
+   FY forecast: closed months = actuals; open months = budget | run-rate |
+   recurring items | manual, method stored per figure · liquidity view · scenarios
 ```
 
 ## Rules
@@ -51,13 +77,14 @@ receipts / invoices        bank statement CSV        USD₮ wallet
 4. **Every match is explainable.** Each match stores its tier, rule or confirming user, and a timestamp.
 5. **Re-import replaces.** Loading a source again replaces its previous rows; append mode deduplicates by fingerprint.
 6. **Read-only on money.** The tool never signs or sends transactions.
-7. **One adapter per SDK.** Only `src/qvac.js` imports `@qvac/sdk`; only `src/wdk.js` talks to the WDK Indexer.
-8. **Offline after setup.** Models download once. The only optional network call is the wallet sync, which sends wallet addresses only; a wallet CSV keeps everything offline.
-9. **No real data in the repo.** Samples and eval set are synthetic.
+7. **One adapter per SDK.** Only `src/qvac.js` imports `@qvac/sdk`; only `src/wdk.js` talks to the WDK Indexer; only `src/p2p.js` uses Hyperswarm / Autobase.
+8. **Offline after setup.** Models download once. Optional network use: the wallet sync (wallet addresses only; a wallet CSV keeps everything offline) and encrypted peer-to-peer sync between team members' own devices.
+9. **Closed months never change silently.** Corrections after a period lock are adjustments in the next open month.
+10. **No real data in the repo.** Samples and eval set are synthetic.
 
 ## Layout
 ```
-bin/local-close.js       CLI entry (ingest | match | review | report | ask | eval)
+bin/local-close.js       CLI entry (ingest | match | review | report | ask | statement | close | budget | forecast | share | ui | eval)
 src/qvac.js              loadModel / ocr / completion / embed / unloadModel
 src/wdk.js               token transfers via WDK Indexer, wallet CSV import
 src/extract.js           prompt + JSON schema
@@ -65,15 +92,24 @@ src/validate.js          pure checks
 src/normalize.js         bank mapping, minor units, fingerprints, replace/append
 src/store.js             SQLite schema + queries
 src/match.js             exact, 1:n, suggestions
-src/report.js            close.md + close.json
+src/report.js            period report
+src/route.js             business-case typing, category rules, plausibility, FX, depreciation
+src/close.js             checklist, closing identity, period lock, adjustments
+src/statement.js         income & expense statement, MTD / month / YTD
+src/budget.js            budget versions, budget vs. actual
+src/forecast.js          FY forecast, liquidity view, scenarios
+src/p2p.js               Hyperswarm / Autobase, invites, roles, key rotation
+src/threads.js           group threads on records, on-device summaries
+ui/                      local web UI served on localhost
 src/ask.js               retrieval, filters, sums, cited answers
 eval/                    synthetic documents, transactions, transfers, ground_truth.json, run.js
 docs/TUTORIAL.md
+docs/SECURITY.md
 ```
 
-## Outlook — Grant 4: shared mandates & group chat (not part of this grant)
+## Module D — team sharing & group chat over P2P (M4)
 
-Sketch only; the design is validated in a spike at the start of that grant.
+Group encryption and key rotation are validated in a short security spike at the start of M4.
 
 ```
  CFO ── CEO ── accountant ── auditor ── board member …   (n members per mandate)
@@ -81,8 +117,8 @@ Sketch only; the design is validated in a spike at the start of that grant.
     └─── Hyperswarm (peer discovery + NAT traversal, Noise-encrypted) ───┘
                               │
               multi-writer Autobase per mandate
-              ├─ mandate data (reconciled ledger, open items, report)
-              ├─ threads attached to items (open item, budget line, forecast month, closed period)
+              ├─ company data (ledger, closes, budget, forecast)
+              ├─ threads attached to items (open item, booking, budget line, forecast month, closed period)
               └─ membership log: invites, roles, removals
 ```
 
