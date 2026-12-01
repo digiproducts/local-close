@@ -1,8 +1,8 @@
 # Milestones & acceptance tests
 
-Total: 4,000 USD₮, paid per milestone (4 × 1,000 USD₮) on acceptance. Duration: ~8 weeks. Target SDKs: `@qvac/sdk` 0.25.x, `@tetherto/wdk-indexer-http`, `hyperswarm` + `autobase` (pinned).
+Total: 8,000 USD₮, paid per milestone (4 × 2,000 USD₮) on acceptance. Duration: ~8 weeks. Target SDKs: `@qvac/sdk` 0.25.x, `@tetherto/wdk-indexer-http`, `hyperswarm` + `autobase` (pinned).
 
-## M1 — Month-end reconciliation (1,000 USD₮, weeks 1–2)
+## M1 — Month-end reconciliation (2,000 USD₮, weeks 1–2)
 
 **Deliverables**
 - `local-close ingest docs <folder>`: JPG/PNG receipts and invoices → `ocr()` (`OCR_LATIN`) → `completion()` with a JSON schema → validator.
@@ -23,7 +23,7 @@ Total: 4,000 USD₮, paid per milestone (4 × 1,000 USD₮) on acceptance. Durat
 6. With the network disabled after the first model download, ingest (docs, bank, wallet CSV), matching and report still succeed.
 7. `npm test` passes ≥ 20 unit tests for validator, normaliser and matcher; the WDK path is tested against recorded responses, no API key committed.
 
-## M2 — Annual accounts & monthly close (1,000 USD₮, weeks 3–4)
+## M2 — Annual accounts & monthly close (2,000 USD₮, weeks 3–4)
 
 **Deliverables**
 - Business-case typing for every payment (income, expense, fixed-asset purchase, own-account / own-wallet transfer, owner withdrawal or contribution, financing, tax payment) from structure: matched document type, own-account list, known counterparties.
@@ -42,7 +42,7 @@ Total: 4,000 USD₮, paid per milestone (4 × 1,000 USD₮) on acceptance. Durat
 5. A locked month cannot change: a later correction appears as an adjustment in the next open month with an audit entry.
 6. A rule change shows the affected bookings before it is applied and touches open months only.
 
-## M3 — Annual budget & FY forecast (1,000 USD₮, weeks 5–6)
+## M3 — Annual budget & FY forecast (2,000 USD₮, weeks 5–6)
 
 **Deliverables**
 - `local-close budget import <file>` (CSV/XLSX) or `budget from-actuals --year YYYY`; versions (original, revised) side by side.
@@ -57,7 +57,7 @@ Total: 4,000 USD₮, paid per milestone (4 × 1,000 USD₮) on acceptance. Durat
 3. Scenarios never change actuals or locked months.
 4. The liquidity view reconciles: opening cash + inflows − outflows = closing cash for every month.
 
-## M4 — Team sharing & group chat over P2P, release (1,000 USD₮, weeks 7–8)
+## M4 — Team sharing & group chat over P2P, release (2,000 USD₮, weeks 7–8)
 
 **Deliverables**
 - Security spike first: group encryption and key rotation on multi-writer Autobase, written up in `docs/SECURITY.md`.

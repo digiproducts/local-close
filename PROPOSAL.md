@@ -1,7 +1,7 @@
 # Grant Proposal: Local Close — a private, local-first finance back office on QVAC, WDK and Pears
 
 > Category: Applications built on Tether's open stack (QVAC + WDK + Pears/Holepunch) + Documentation / onboarding
-> Requested amount: **4,000 USD₮** in total, paid per milestone (4 × 1,000 USD₮) on acceptance
+> Requested amount: **8,000 USD₮** in total, paid per milestone (4 × 2,000 USD₮) on acceptance
 > Duration: ~2 months (8 weeks) after contract, four milestones
 > License: Apache-2.0 (same as `@qvac/sdk`)
 > Target SDKs: `@qvac/sdk` 0.25.x, `@tetherto/wdk-indexer-http`, `hyperswarm` + `autobase` (all pinned; upgrades documented)
@@ -78,10 +78,10 @@ Design principle across all modules: **numbers are deterministic, words are AI.*
 ## Deliverables, milestones & payments
 | # | Weeks | Deliverable | Acceptance criteria | Payment |
 |---|---|---|---|---|
-| M1 | 1–2 | Module A: ingest (documents, bank CSV, USD₮ via WDK), reconciliation with audit trail, period report, `ask`; eval set + benchmark incl. VLM comparison | Every row valid or `needs_review` with reason; re-import does not double amounts; zero false auto-matches on the eval set; `npm run eval` reproduces the published numbers; runs offline after model download | 1,000 USD₮ |
-| M2 | 3–4 | Module B: income & expense statement, deterministic booking routing, asset register, FX, closing identity, monthly close with period lock, MTD / monthly / YTD reports | Statement totals equal ground truth; zero wrong automatic bookings on the eval set; a locked month cannot change; a month with unassigned payments cannot be closed | 1,000 USD₮ |
-| M3 | 5–6 | Module C: annual budget with versions, budget vs. actual, FY forecast with method per figure, liquidity view, scenarios | Budget vs. actual and forecast totals equal a code-computed check; every forecast figure names its method; scenarios never change actuals | 1,000 USD₮ |
-| M4 | 7–8 | Module D: P2P team sharing with roles, encrypted group threads on numbers, key rotation, on-device summaries; local web UI; tutorial, quickstart, demo video, v1.0.0 | Three devices on different networks share a company file and a thread with no server; a removed member cannot read new content; a newcomer completes the quickstart on a fresh machine | 1,000 USD₮ |
+| M1 | 1–2 | Module A: ingest (documents, bank CSV, USD₮ via WDK), reconciliation with audit trail, period report, `ask`; eval set + benchmark incl. VLM comparison | Every row valid or `needs_review` with reason; re-import does not double amounts; zero false auto-matches on the eval set; `npm run eval` reproduces the published numbers; runs offline after model download | 2,000 USD₮ |
+| M2 | 3–4 | Module B: income & expense statement, deterministic booking routing, asset register, FX, closing identity, monthly close with period lock, MTD / monthly / YTD reports | Statement totals equal ground truth; zero wrong automatic bookings on the eval set; a locked month cannot change; a month with unassigned payments cannot be closed | 2,000 USD₮ |
+| M3 | 5–6 | Module C: annual budget with versions, budget vs. actual, FY forecast with method per figure, liquidity view, scenarios | Budget vs. actual and forecast totals equal a code-computed check; every forecast figure names its method; scenarios never change actuals | 2,000 USD₮ |
+| M4 | 7–8 | Module D: P2P team sharing with roles, encrypted group threads on numbers, key rotation, on-device summaries; local web UI; tutorial, quickstart, demo video, v1.0.0 | Three devices on different networks share a company file and a thread with no server; a removed member cannot read new content; a newcomer completes the quickstart on a fresh machine | 2,000 USD₮ |
 
 Full acceptance tests: see `MILESTONES.md`.
 
