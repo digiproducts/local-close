@@ -87,7 +87,16 @@ Each step is a separate, fixed task and only starts after the previous one is ac
 ## About me
 Rene Horvath — Founder of MultiBase IQ and Fractional CFO, based in Vienna. I build at the intersection of finance and AI, with one rule: every figure must come from a source document or be computed by code; AI explains, it never invents numbers. Local Close brings that rule to local AI and to stablecoin payments, so finance data never has to leave the device.
 
-- Prior work: **Finance OS**, a local-first desktop finance suite (Rust/Tauri) for cash forecasting, SaaS metrics and board reporting, built on the same rules: every figure is computed by code, unclear imports are flagged `needs_review`, and re-imports replace instead of stacking. Public web demo with a fictional SaaS company (EN switch in the header): https://finance-os-pro-demo.vercel.app/finance-os/demo/metrics/
+- **WDK in production:** USD₮ payment acceptance built with WDK is live in MultiBase IQ (https://www.multibaseiq.com), a subscription product for corporate tax, payroll and residency analysis. Local Close builds on that hands-on WDK experience.
+- **Finance OS — built and shipped:** a local-first finance suite for growing tech companies (Rust/Tauri desktop app for macOS, plus a public web demo), released as beta v0.1.0. Features:
+  - **52-week cash forecast** from bank history, revenue plan, expense plan and special payments (CSV, XLSX, PDF), weekly liquidity, low point, runway and scenarios; bank actuals shown alongside.
+  - **Import with review:** every import is staged, checked and confirmed before it counts; unclear rows are flagged `needs_review`; re-imports replace instead of stacking; bank rows are deduplicated by fingerprint; confirmed data lives in a local SQLite store.
+  - **SaaS core metrics:** ARR, MRR, customers, ARPA, NRR, GRR, churn, LTV, CAC, payback, magic number, net burn, runway, Rule of 40 and the MRR bridge (new, expansion, contraction, churn), incl. direct import of Stripe subscription exports.
+  - **Headcount planning:** teams, open roles, start dates and people cost against plan and cash.
+  - **Board pack:** generated from metrics, cash and headcount, with plan vs. actual, risks and next actions; the board view computes nothing itself.
+  - **Monthly close from the fiduciary:** structured import of the trustee's month-end report.
+  - **Mandates as local folders:** one edition for interim CFOs managing several companies, one single-company edition for clients; no login, no mandatory cloud or bank API, German and English.
+  - Product page: https://www.renehorvath.com/en/finance-os · live demo with a fictional SaaS company: https://finance-os-pro-demo.vercel.app/finance-os/demo/metrics/
 - LinkedIn: https://www.linkedin.com/in/renehorvath/
 - X (building in public): [@rjhorvath](https://x.com/rjhorvath)
 - GitHub: [digiproducts](https://github.com/digiproducts)

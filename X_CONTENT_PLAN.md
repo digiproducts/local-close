@@ -2,18 +2,19 @@
 
 Rules: English. Real numbers from the eval only. Information, not tax or investment advice. Tag @qvac where it is about QVAC; tag @paoloardoino only on announcement and release. All screenshots use synthetic data.
 
-## Week 0 — before/at submission
-- **Announcement:** "I'm building an open-source month-end close that never touches the cloud. Receipts, bank statements and USD₮ wallet transfers in — reconciled books out, all on my laptop. Built on @qvac and WDK. Applying for a Tether dev grant — building in public from today." + architecture image.
+## On grant acceptance — nothing is posted before
+- **Announcement:** "Tether is funding my open-source month-end close that never touches the cloud. Receipts, bank statements and USD₮ wallet transfers in — reconciled books out, all on my laptop. Built on @qvac and WDK. Building in public from today." + architecture image + repo link. Tag @qvac, @paoloardoino.
+- **Background post:** "WDK isn't new to me: USD₮ payments already run live in MultiBase IQ, and Finance OS is my local-first finance suite. Local Close brings both together."
 - **Opinion post:** "Your bank statements and invoices show every customer, supplier and salary you have. Why are we uploading them to AI servers?"
-- **Problem post:** "Companies that get paid in USD₮ have a blind spot: wallet transfers never reach the books. Here's how I want to fix that — locally."
+- **Problem post:** "Companies that get paid in USD₮ have a blind spot: wallet transfers never reach the books. Here's how I'm fixing that — locally."
 
-## Week 1 — M1 (ingest)
+## Week 1 after contract — M1 (ingest)
 - **Thread:** "Why I never let the LLM do the math" — LLM reads, code checks. Show one invoice where the model misread a number and the validator caught it.
 - **Short demo GIF:** folder of receipts + bank CSV + wallet transfers → one normalised store in the terminal.
 - **Learning post:** JSON-schema output on a small on-device model — what worked, what didn't.
 - **Lesson post:** "Re-import must replace, not add" — the bug every finance tool has once, and how fingerprints prevent it.
 
-## Week 2 — M2 (reconciliation + benchmark)
+## Week 2 after contract — M2 (reconciliation + benchmark)
 - **Thread:** "AI proposes, code checks, a human decides" — the three matching tiers (exact, suggested, unmatched) with one example each.
 - **Demo:** a USD₮ payment matched to its invoice, with the audit trail showing why.
 - **Benchmark thread:** extraction accuracy per field, false-accept rate, auto-match precision and coverage, suggestion hit rate, seconds per document on a laptop CPU. OCR+LLM pipeline vs one small vision model. Honest about failures.
